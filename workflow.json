@@ -1,0 +1,88 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Sponsor Query",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "grant_insights_agent",
+        "type": "Agent",
+        "label": "Grant Insights Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a537e560efc11acdbd7d6b"
+      },
+      {
+        "id": "voting_analyst_agent",
+        "type": "Agent",
+        "label": "Voting Analyst Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a537e5fe21f211258d3fa2"
+      },
+      {
+        "id": "output_1",
+        "type": "Output",
+        "label": "Grant Summary Output",
+        "nodeCategory": "end"
+      },
+      {
+        "id": "output_2",
+        "type": "Output",
+        "label": "Voting Analysis Output",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "grant_insights_agent"
+      },
+      {
+        "source": "input_node",
+        "target": "voting_analyst_agent"
+      },
+      {
+        "source": "grant_insights_agent",
+        "target": "output_1"
+      },
+      {
+        "source": "voting_analyst_agent",
+        "target": "output_2"
+      }
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "69a537e560efc11acdbd7d6b",
+      "name": "Grant Insights Agent",
+      "description": "Conversational agent that answers sponsor questions about fund status, milestone progress, and overall grant health. Receives structured grant data as context and provides natural language summaries, comparisons, and recommendations.",
+      "provider_id": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "tool_configs": [],
+      "managed_agents": [],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false,
+      "trigger": "Ask Grant Assistant button on Dashboard"
+    },
+    {
+      "agent_id": "69a537e5fe21f211258d3fa2",
+      "name": "Voting Analyst Agent",
+      "description": "Analyzes voting patterns for a specific milestone, summarizes who voted/pending, calculates time-to-approval estimates, and provides a transparency narrative. Receives voter list and timestamps as context.",
+      "provider_id": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.4,
+      "top_p": 1,
+      "tool_configs": [],
+      "managed_agents": [],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false,
+      "trigger": "Explain Votes button on Milestone Detail Panel"
+    }
+  ]
+}

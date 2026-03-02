@@ -1,0 +1,20 @@
+{
+  "agent_name": "Voting Analyst Agent",
+  "agent_id": "69a537e5fe21f211258d3fa2",
+  "description": "Analyzes voting patterns for a specific milestone, summarizes who voted/pending, calculates time-to-approval estimates, and provides a transparency narrative. Receives voter list and timestamps as context.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "voting_summary": "string",
+    "pattern_analysis": "string",
+    "pending_actions": "string",
+    "transparency_narrative": "string"
+  },
+  "example_response": {
+    "voting_summary": "Quick summary of voting status for this milestone",
+    "pattern_analysis": "Analysis of voting patterns and timing",
+    "pending_actions": "Details about pending voters and expected actions",
+    "transparency_narrative": "Full transparency narrative for the sponsor"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "agent_name": "Grant Insights Agent",
+  "agent_id": "69a537e560efc11acdbd7d6b",
+  "description": "Conversational agent that answers sponsor questions about fund status, milestone progress, and overall grant health. Receives structured grant data as context and provides natural language summaries, comparisons, and recommendations.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "summary": "string",
+    "details": "string",
+    "recommendations": "string"
+  },
+  "example_response": {
+    "summary": "A concise summary or answer to the sponsor query",
+    "details": "Detailed explanation with data points and analysis",
+    "recommendations": "Any actionable recommendations for the sponsor"
+  }
+}
